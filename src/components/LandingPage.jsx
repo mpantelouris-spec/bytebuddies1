@@ -287,23 +287,23 @@ export default function LandingPage({ onLogin, onTeacherLogin, onSignup, onDevGu
         </div>
 
         <h1 style={{ fontSize: 'clamp(32px, 7vw, 76px)', fontWeight: 900, lineHeight: 1.08, marginBottom: 24, maxWidth: 860, letterSpacing: '-1.5px' }}>
-          Your child spends 7 hours a day on screens.<br />
-          <span style={gradText}>Make every minute count.</span>
+          Ready-to-teach KS2 computing<br />
+          <span style={gradText}>for Years 3 to 6.</span>
         </h1>
 
         <p style={{ fontSize: 'clamp(15px, 2.5vw, 19px)', color: '#94a3b8', maxWidth: 580, lineHeight: 1.75, marginBottom: 12 }}>
-          ByteBuddies turns screen time into building time. Kids aged 7–16 go from passive scrollers to confident creators — building real games, apps, and AI projects in weeks, not years.
+          152 weekly lessons for pupils aged 7 to 11, each with a teacher script, activities and a quiz. Pupils build games and code robots with Dot along the way. Works on paper or on devices.
         </p>
         <p style={{ fontSize: 14, color: '#6366f1', fontWeight: 600, marginBottom: 32, letterSpacing: 0.3 }}>
           Built for British curriculum schools worldwide · KS2 Computing, Years 3–6
         </p>
 
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 20 }}>
-          <button onClick={onSignup} style={{ padding: 'clamp(14px,3vw,18px) clamp(24px,5vw,44px)', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', border: 'none', borderRadius: 14, color: '#fff', cursor: 'pointer', fontSize: 'clamp(15px,2.5vw,18px)', fontWeight: 800, boxShadow: '0 8px 40px rgba(99,102,241,0.55)', letterSpacing: '-0.3px' }}>
-            Claim Your Free First Lesson
+          <button onClick={() => { window.location.hash = 'learn/y3/w01'; }} style={{ padding: 'clamp(14px,3vw,18px) clamp(24px,5vw,44px)', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', border: 'none', borderRadius: 14, color: '#fff', cursor: 'pointer', fontSize: 'clamp(15px,2.5vw,18px)', fontWeight: 800, boxShadow: '0 8px 40px rgba(99,102,241,0.55)', letterSpacing: '-0.3px' }}>
+            Try Week 1 free, no login
           </button>
-          <button onClick={() => { window.location.hash = 'learn/y3/w01'; }} style={{ padding: 'clamp(14px,3vw,18px) clamp(18px,3vw,32px)', background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.4)', borderRadius: 14, color: '#6ee7b7', cursor: 'pointer', fontSize: 'clamp(14px,2vw,16px)', fontWeight: 700 }}>
-            <EmojiIcon e="📚" style={{ marginRight: '0.35em' }} />Open Year 3 Week 1 (no login)
+          <button onClick={() => askFor('Free school pilot')} style={{ padding: 'clamp(14px,3vw,18px) clamp(18px,3vw,32px)', background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.4)', borderRadius: 14, color: '#6ee7b7', cursor: 'pointer', fontSize: 'clamp(14px,2vw,16px)', fontWeight: 700 }}>
+            Book a free one-term pilot
           </button>
           <button onClick={() => document.getElementById('demo-video')?.scrollIntoView({ behavior: 'smooth' })} style={{ padding: 'clamp(14px,3vw,18px) clamp(18px,3vw,32px)', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 14, color: '#cbd5e1', cursor: 'pointer', fontSize: 'clamp(14px,2vw,16px)', fontWeight: 600 }}>
             <EmojiIcon e="▶" style={{ marginRight: '0.35em' }} />Watch the Demo
@@ -311,7 +311,7 @@ export default function LandingPage({ onLogin, onTeacherLogin, onSignup, onDevGu
         </div>
 
         <div style={{ display: 'flex', gap: 'clamp(12px,3vw,28px)', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {['Free school pilot', 'No robot kits needed', 'Runs in any browser'].map(t => (
+          {['Parent? Share Week 1 with your child\'s teacher', 'No robot kits needed', 'Runs in any browser'].map(t => (
             <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: '#475569' }}>
               <span style={{ color: '#22c55e', fontSize: 15 }}>✓</span>{t}
             </div>
@@ -383,8 +383,8 @@ export default function LandingPage({ onLogin, onTeacherLogin, onSignup, onDevGu
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
           {[
-            { icon: '📱', color: '#ef4444', title: '7 hours of screen time a day', body: 'The average child spends more time watching strangers play games than learning anything that will matter in 10 years. Passive content is designed to be consumed, not created.' },
-            { icon: '🏫', color: '#f59e0b', title: 'Schools are a decade behind', body: "Most computing classes still teach spreadsheets and PowerPoint. By the time your child graduates, AI will have automated 40% of entry-level jobs. School isn't preparing them for that reality." },
+            { icon: '📱', color: '#ef4444', title: 'Screen time without making', body: 'Much of children\'s screen time is spent watching, not creating. ByteBuddies turns it into building games, apps and robots.' },
+            { icon: '🏫', color: '#f59e0b', title: 'Computing is hard to teach well', body: "Many primary teachers aren't computing specialists. ByteBuddies gives them a script, activities and a quiz for every week, so any teacher can teach it with confidence." },
             { icon: '😟', color: '#8b5cf6', title: 'Parents are left guessing', body: "You know coding matters. You've tried YouTube tutorials and free apps. They lose interest in 20 minutes. You're left wondering: is there something out there that actually works?" },
           ].map(p => (
             <div key={p.title} style={{ ...card, textAlign: 'left', borderTop: `3px solid ${p.color}20`, background: 'rgba(255,255,255,0.025)' }}>
@@ -439,7 +439,7 @@ export default function LandingPage({ onLogin, onTeacherLogin, onSignup, onDevGu
             {[
               { period: '7 Days', color: '#6366f1', glow: 'rgba(99,102,241,0.2)', headline: 'First game, first win.', outcomes: ['Build and share their first playable game', 'Understand what code actually does', 'Feel the confidence shift: "I made this"', 'Parents notice the change in energy'] },
               { period: '30 Days', color: '#ec4899', glow: 'rgba(236,72,153,0.2)', headline: 'Real skills, visible progress.', outcomes: ['Build interactive apps with real logic', 'Write their first lines of Python', 'Share a project portfolio with family', 'Understand variables, loops, and conditions'] },
-              { period: '90 Days', color: '#10b981', glow: 'rgba(16,185,129,0.2)', headline: 'They are now a creator.', outcomes: ['Publish a portfolio of games and apps', 'Compete in coding challenges and win badges', 'Explore AI, cybersecurity, and game design', 'Ahead of 95% of their classmates'] },
+              { period: '90 Days', color: '#10b981', glow: 'rgba(16,185,129,0.2)', headline: 'They are now a creator.', outcomes: ['Publish a portfolio of games and apps', 'Compete in coding challenges and win badges', 'Explore AI, cybersecurity, and game design', 'Ready for KS3 computing'] },
             ].map(t => (
               <div key={t.period} style={{ background: `radial-gradient(ellipse at top, ${t.glow}, transparent 70%), rgba(255,255,255,0.03)`, border: `1px solid ${t.color}30`, borderRadius: 20, padding: '32px 24px', textAlign: 'left', position: 'relative' }}>
                 <div style={{ display: 'inline-block', background: t.color, color: '#fff', borderRadius: 8, padding: '4px 14px', fontSize: 12, fontWeight: 800, letterSpacing: 1, marginBottom: 16, textTransform: 'uppercase' }}>{t.period}</div>
